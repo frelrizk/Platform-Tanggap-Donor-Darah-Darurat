@@ -1,8 +1,8 @@
 class Pendonor {
-    String nama;
-    String golonganDarah;
-    String rhesus;
-    boolean isTersedia;
+    private String nama;
+    private String golonganDarah;
+    private String rhesus;
+    private boolean isTersedia;
 
     public Pendonor(String nama, String golonganDarah, String rhesus) {
         this.nama = nama;
@@ -11,30 +11,32 @@ class Pendonor {
         this.isTersedia = true;
     }
 
+    public String getNama() { return nama; }
+    public void setNama(String nama) { this.nama = nama; }
+
+    public String getGolonganDarah() { return golonganDarah; }
+    public void setGolonganDarah(String golonganDarah) { this.golonganDarah = golonganDarah; }
+
+    public String getRhesus() { return rhesus; }
+    public void setRhesus(String rhesus) { this.rhesus = rhesus; }
+
+    public boolean isTersedia() { return isTersedia; }
+    public void setTersedia(boolean tersedia) { this.isTersedia = tersedia; }
+
     public void tanggapiPermintaan(String rumahSakit) {
         if (isTersedia) {
-            this.isTersedia = false;
-            System.out.println(nama + " bersedia mendonor di " + rumahSakit);
+            setTersedia(false);
+            System.out.println(getNama() + " bersedia mendonor di " + rumahSakit);
         } else {
-            System.out.println(nama + " sedang tidak tersedia untuk donor.");
+            System.out.println(getNama() + " sedang tidak tersedia untuk donor.");
         }
-    }
-
-    public void tampilkanProfil() {
-        System.out.println("=== Profil Pendonor Darah ===");
-        System.out.println("Nama           : " + nama);
-        System.out.println("Golongan Darah : " + golonganDarah + " (" + rhesus + ")");
-        System.out.println("Status         : " + (isTersedia ? "Siap Donor" : "Belum Siap"));
-        System.out.println("-----------------------------");
     }
 }
 
 public class DonorDarahApp {
     public static void main(String[] args) {
-        Pendonor pendonor1 = new Pendonor("Siti Rahma", "O", "Positif");
-
-        pendonor1.tampilkanProfil();
-        pendonor1.tanggapiPermintaan("RSUD Kota");
-        pendonor1.tampilkanProfil();
+        Pendonor p = new Pendonor("Siti Rahma", "O", "Positif");
+        System.out.println("Nama Pendonor: " + p.getNama());
+        p.tanggapiPermintaan("RSUD Kota");
     }
 }
