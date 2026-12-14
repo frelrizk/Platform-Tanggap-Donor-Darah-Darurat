@@ -1,0 +1,24 @@
+<dependencies>
+    <!-- JavaFX Controls (Pertemuan 12) -->
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-controls</artifactId>
+        <version>21</version>
+    </dependency>
+
+    <!-- MySQL JDBC Driver (Pertemuan 13-14) -->
+    <dependency>
+        <groupId>com.mysql</groupId>
+        <artifactId>mysql-connector-j</artifactId>
+        <version>8.3.0</version>
+    </dependency>
+</dependencies>
+
+<plugin>
+    <groupId>org.openjfx</groupId>
+    <artifactId>javafx-maven-plugin</artifactId>
+    <version>0.0.8</version>
+    <configuration>
+        <mainClass>com.mycompany.donordarahdarurat.Main</mainClass>
+    </configuration>
+</plugin>
